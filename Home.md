@@ -1,0 +1,1 @@
+I want to get java-client's information
