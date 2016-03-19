@@ -18,4 +18,4 @@ all the functionalities of the regular Selenium with Appium specific features.
   - [Page objects](https://github.com/appium/java-client/wiki/Page-objects)
 
  
-# Get ivolved
+# Get involved
