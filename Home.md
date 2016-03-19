@@ -1,1 +1,4 @@
-I want to get java-client's information
+# Welcome to the Appium Java client wiki!
+
+This driver is an extension of the [Selenium](http://docs.seleniumhq.org/) Java client. It has 
+all the functionalities of the regular Selenium with Appium specific features.
