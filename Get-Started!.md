@@ -1,1 +1,1 @@
-Installing the project
+[Installing the project](https://github.com/appium/java-client/wiki/Installing-the-project)
