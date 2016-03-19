@@ -8,3 +8,7 @@ all the functionalities of the regular Selenium with Appium specific features.
   - [Installing the project](https://github.com/appium/java-client/wiki/Installing-the-project)
 
   - [The starting of an Android app](https://github.com/appium/java-client/wiki/The-starting-of-an-Android-app)
+
+  - [The starting of an iOS-app](https://github.com/appium/java-client/wiki/The-starting-of-an-iOS-app)
+
+  - 
