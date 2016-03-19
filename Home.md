@@ -19,3 +19,9 @@ all the functionalities of the regular Selenium with Appium specific features.
 
  
 # Get involved
+
+  - [How to report an issue](https://github.com/appium/java-client/wiki/How-to-report-an-issue)
+
+  - [Note for developers](https://github.com/appium/java-client/wiki/Note-for-developers)
+
+  - [How to propose a PR](https://github.com/appium/java-client/wiki/How-to-propose-a-PR)
