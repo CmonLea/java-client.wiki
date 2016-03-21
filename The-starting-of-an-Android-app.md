@@ -16,6 +16,7 @@ where **the_path_to_js_file** is the full path to **appium.js** file (if the nod
 It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) instance. 
 
 [Common capabilities](http://appium.io/slate/en/master/?ruby#the---default-capabilities-flag)
+
 [Android-specific capabilities](http://appium.io/slate/en/master/?ruby#android-only)
 
 ```java
