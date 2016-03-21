@@ -8,3 +8,6 @@ _$ appium_
 or 
 
 _$ npm install appium@required_version_
+
+- you have to prepare environment for Android. Details are provided here: http://appium.io/slate/en/master/?ruby#setup-(android)
+
