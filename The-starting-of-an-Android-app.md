@@ -30,7 +30,9 @@ capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
 //you are free to set additional capabilities 
 //Common capabilities: http://appium.io/slate/en/master/?ruby#the---default-capabilities-flag
 //Android-specific capabilities: http://appium.io/slate/en/master/?ruby#android-only
-AndroidDriver<MobileElement> driver = new AndroidDriver<>(new URL("http://target_ip:used_port/wd/hub"), capabilities);
-//if it needs to use locally started server then target_ip is 127.0.0.1 or 0.0.0.0
+AndroidDriver<MobileElement> driver = new AndroidDriver<>(
+new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally started server then 
+//the target_ip is 127.0.0.1 or 0.0.0.0
 //the default port is 4723
+capabilities);
 ```
