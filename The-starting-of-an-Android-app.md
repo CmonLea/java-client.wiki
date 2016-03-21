@@ -1,4 +1,4 @@
-Steps: 
+# Steps: 
 
 - you have to prepare environment for Android. Details are provided here: http://appium.io/slate/en/master/?ruby#setup-(android)
 
