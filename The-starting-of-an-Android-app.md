@@ -76,9 +76,6 @@ import java.net.URL;
 DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
 capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, MobileBrowserType.CHROME);
-//if it is necessary to use the default Android browser then MobileBrowserType.BROWSER
-//is your choise
-...
 //you are free to set additional capabilities 
 RemoteWebDriver driver = new RemoteWebDriver(
 new URL("http://target_ip:used_port/wd/hub"), capabilities);
