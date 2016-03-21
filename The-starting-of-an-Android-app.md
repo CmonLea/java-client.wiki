@@ -11,3 +11,4 @@ _$ npm install -g appium_ or _$ npm install appium@required_version_
 where **the_path_to_js_file** is the full path to **appium.js** file (if the node server version version <= 1.4.16) or **main.js** (if the node server version version >= 1.5.0). It is not necessary to use arguments. The list of arguments: http://appium.io/slate/en/master/?ruby#appium-server-arguments
 
 
+# The starting of an app
