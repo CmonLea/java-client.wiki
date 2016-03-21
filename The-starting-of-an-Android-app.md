@@ -32,7 +32,7 @@ capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator")
 capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
 //you are free to set additional capabilities 
 AndroidDriver<MobileElement> driver = new AndroidDriver<>(
-new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally started server 
+new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally started server
 //then the target_ip is 127.0.0.1 or 0.0.0.0
 //the default port is 4723
 capabilities);
