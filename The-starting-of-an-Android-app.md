@@ -88,5 +88,4 @@ The class tree:
 [RemoteWebDriver](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) instance
             
           |
-
           |
