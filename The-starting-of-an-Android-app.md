@@ -7,5 +7,5 @@ _$ npm install -g appium_ or _$ npm install appium@required_version_
 
 - it needs to launch the appium server. If you use the server installed via npm then 
 
-_$ node the_
+_$ node **the_path_to_js_path** _
 
