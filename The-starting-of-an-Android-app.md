@@ -85,7 +85,6 @@ new URL("http://target_ip:used_port/wd/hub"), capabilities);
 
 The class tree: 
 
-[RemoteWebDriver](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) instance
-            
+[RemoteWebDriver](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html)            
           |
           |
