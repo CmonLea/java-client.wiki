@@ -87,10 +87,10 @@ The class tree:
 
 [RemoteWebDriver] (https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) 
 
-||
+       ||
    
 [AppiumDriver is the abstract class which describes the general behavior of all supported mobile platforms] (http://appium.github.io/java-client/io/appium/java_client/AppiumDriver.html) 
 
-       ||
+              ||
 
 [AndroidDriver is the abstract which describes the Android-specific behavior](http://appium.github.io/java-client/io/appium/java_client/android/AndroidDriver.html)
