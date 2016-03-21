@@ -22,6 +22,7 @@ It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode
 ```java
 import java.io.File;
 import org.openqa.selenium.remote.DesiredCapabilities;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.MobileElement;
 import java.net.URL;
@@ -32,7 +33,7 @@ DesiredCapabilities capabilities = new DesiredCapabilities();
 capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
 capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
 //you are free to set additional capabilities 
-AndroidDriver<MobileElement> driver = new AndroidDriver<>(
+AppiumDriver<MobileElement> driver = new AndroidDriver<>(
 new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally started server
 //then the target_ip is 127.0.0.1 or 0.0.0.0
 //the default port is 4723
@@ -45,6 +46,7 @@ If it needs to start browser then:
 import java.io.File;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import io.appium.java_client.remote.MobileBrowserType;
+import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.android.AndroidDriver;
 import org.openqa.selenium.remote.RemoteWebElement;
 import java.net.URL;
@@ -58,7 +60,7 @@ capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, MobileBrowserType.
 //is your choise
 ...
 //you are free to set additional capabilities 
-AndroidDriver<RemoteWebElement> driver = new AndroidDriver<>(
+AppiumDriver<MobileElement> driver = new AndroidDriver<>(
 new URL("http://target_ip:used_port/wd/hub"), capabilities);
 ```
 
@@ -82,15 +84,3 @@ new URL("http://target_ip:used_port/wd/hub"), capabilities);
 ```
 
 # It is good to know
-
-The class tree: 
-
-[RemoteWebDriver] (https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) 
-
-       ||
-   
-[AppiumDriver is the abstract class which describes the general behavior of all supported mobile platforms] (http://appium.github.io/java-client/io/appium/java_client/AppiumDriver.html) 
-
-              ||
-
-[AndroidDriver is the abstract which describes the Android-specific behavior](http://appium.github.io/java-client/io/appium/java_client/android/AndroidDriver.html)
