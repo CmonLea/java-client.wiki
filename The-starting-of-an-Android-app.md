@@ -1,1 +1,3 @@
-...under construction
+Steps: 
+
+- you have to launch an appium node server. You can download the desktop app [for Windows or Mac OS X](https://bitbucket.org/appium/appium.app/downloads/) or install it ising _npm_ 
