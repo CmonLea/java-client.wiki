@@ -19,7 +19,18 @@ It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode
 import java.io.File;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import io.appium.java_client.AppiumDriver;
+import java.net.URL;
 
 ...
-
+File appDir = new File("src/test/java/io/appium/java_client");
+File app = new File(appDir, "ApiDemos-debug.apk");
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
+capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
+//you are free to set additional capabilities 
+//Common capabilities: http://appium.io/slate/en/master/?ruby#the---default-capabilities-flag
+//Android-specific capabilities: http://appium.io/slate/en/master/?ruby#android-only
+AndroidDriver<MobileElement> driver = new AndroidDriver<>(new URL("http://target_ip:used_port/wd/hub"), capabilities);
+//if it needs to use locally started server then target_ip is 127.0.0.1 or 0.0.0.0
+//the default port is 4723
 ```
