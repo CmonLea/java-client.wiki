@@ -44,7 +44,6 @@ capabilities);
 If it needs to start browser then: 
 
 ```java
-import java.io.File;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import io.appium.java_client.remote.MobileBrowserType;
 import io.appium.java_client.AppiumDriver;
@@ -68,7 +67,7 @@ new URL("http://target_ip:used_port/wd/hub"), capabilities);
 or 
 
 ```java
-import java.io.File;
+import io.appium.java_client.remote.MobilePlatform;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import io.appium.java_client.remote.MobileBrowserType;
 import org.openqa.selenium.remote.RemoteWebDriver;
