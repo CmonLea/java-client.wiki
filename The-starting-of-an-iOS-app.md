@@ -18,6 +18,10 @@ It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode
 
 [iOS-specific capabilities](http://appium.io/slate/en/master/?ruby#ios-only)
 
+[Common capabilities provided by Java client](http://appium.github.io/java-client/io/appium/java_client/remote/MobileBrowserType.html)
+
+[iOS-specific capabilities provided by Java client](http://appium.github.io/java-client/io/appium/java_client/remote/IOSMobileCapabilityType.html)
+
 ```java
 import java.io.File;
 import org.openqa.selenium.remote.DesiredCapabilities;
