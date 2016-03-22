@@ -82,6 +82,3 @@ capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, MobileBrowserType.
 RemoteWebDriver driver = new RemoteWebDriver(
 new URL("http://target_ip:used_port/wd/hub"), capabilities);
 ```
-
-# It is good to know
-_...under construction_
