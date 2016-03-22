@@ -9,3 +9,11 @@ _$ npm install -g appium_ or _$ npm install appium@required_version_
 
   _$ node **the_path_to_js_file** --arg1 value1 --arg2 value2_ 
 where **the_path_to_js_file** is the full path to **appium.js** file (if the node server version version <= 1.4.16) or **main.js** (if the node server version version >= 1.5.0). It is not necessary to use arguments. The list of arguments: http://appium.io/slate/en/master/?ruby#appium-server-arguments
+
+# The starting of an app
+
+It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/remote/RemoteWebDriver.html) instance. 
+
+[Common capabilities](http://appium.io/slate/en/master/?ruby#the---default-capabilities-flag)
+
+[iOS-specific capabilities](http://appium.io/slate/en/master/?ruby#ios-only)
