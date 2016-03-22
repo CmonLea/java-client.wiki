@@ -19,7 +19,7 @@ It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode
 
 [Android-specific capabilities](http://appium.io/slate/en/master/?ruby#android-only)
 
-[Common capabilities provided by Java client](http://appium.github.io/java-client/io/appium/java_client/remote/MobileBrowserType.html)
+[Common capabilities provided by Java client](http://appium.github.io/java-client/io/appium/java_client/remote/MobileCapabilityType.html)
 
 [Android-specific capabilities provided by Java client](http://appium.github.io/java-client/io/appium/java_client/remote/AndroidMobileCapabilityType.html)
 
