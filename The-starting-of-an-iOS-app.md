@@ -40,3 +40,49 @@ new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally start
 //the default port is 4723
 capabilities);
 ```
+
+If it needs to start browser then: 
+
+```java
+import java.io.File;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import io.appium.java_client.remote.MobileBrowserType;
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.ios.IOSDriver;
+import org.openqa.selenium.remote.RemoteWebElement;
+import java.net.URL;
+
+
+...
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "iPhone Simulator");
+capabilities.setCapability(MobileCapabilityType.PLATFORM_VERSION, "The_target_version");
+//The_target_version is the supported iOS version, e.g. 8.1, 8.2, 9.2 etc
+capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, MobileBrowserType.SAFARI);
+...
+//you are free to set additional capabilities 
+AppiumDriver<MobileElement> driver = new IOSDriver<>(
+new URL("http://target_ip:used_port/wd/hub"), capabilities);
+```
+
+or 
+
+```java
+import java.io.File;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import io.appium.java_client.remote.MobileBrowserType;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import java.net.URL;
+
+
+...
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability(MobileCapabilityType.PLATFORM_NAME, MobilePlatform.IOS);
+capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "iPhone Simulator");
+capabilities.setCapability(MobileCapabilityType.PLATFORM_VERSION, "The_target_version");
+//The_target_version is the supported iOS version, e.g. 8.1, 8.2, 9.2 etc
+capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, MobileBrowserType.SAFARI);
+//you are free to set additional capabilities 
+RemoteWebDriver driver = new RemoteWebDriver(
+new URL("http://target_ip:used_port/wd/hub"), capabilities);
+```
