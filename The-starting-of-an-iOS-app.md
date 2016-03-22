@@ -17,3 +17,26 @@ It looks like creation of a common [RemoteWebDriver](https://selenium.googlecode
 [Common capabilities](http://appium.io/slate/en/master/?ruby#the---default-capabilities-flag)
 
 [iOS-specific capabilities](http://appium.io/slate/en/master/?ruby#ios-only)
+
+```java
+import java.io.File;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.ios.IOSDriver;
+import io.appium.java_client.MobileElement;
+import java.net.URL;
+
+...
+File app  = new File("The absolute or relative path to an *.app, *.zip or ipa file");
+DesiredCapabilities capabilities = new DesiredCapabilities();
+capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "iPhone Simulator");
+capabilities.setCapability(MobileCapabilityType.PLATFORM_VERSION, "The_target_version");
+//The_target_version is the supported iOS version, e.g. 8.1, 8.2, 9.2 etc
+capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
+//you are free to set additional capabilities 
+AppiumDriver<MobileElement> driver = new IOSDriver<>(
+new URL("http://target_ip:used_port/wd/hub"), //if it needs to use locally started server
+//then the target_ip is 127.0.0.1 or 0.0.0.0
+//the default port is 4723
+capabilities);
+```
