@@ -508,7 +508,8 @@ and then
   
   //above is the other field declaration
   @OverrideWidget(html = UsersWidgetForHtml.class, 
-  androidUIAutomator = UsersWidgetForAndroid.class, iOSUIAutomation = UsersWidgetForIOS .class)
+  androidUIAutomator = UsersWidgetForAndroid.class, 
+  iOSUIAutomation = UsersWidgetForIOS .class)
   DefaultAbstractUsersWidget widget;
 
   //below is the other field/method declaration
@@ -524,9 +525,9 @@ This use case has some restrictions;
   //above is the other field declaration
 
   @OverrideWidget(iOSUIAutomation = UsersWidgetForIOS .class)
-  DefaultUsersWidget widget; //lets assume that there differences in interaction with iOS 
-  //and by default we use DefaultUsersWidget. Then DefaultUsersWidget should not be abstract 
-  //too.
+  DefaultUsersWidget widget; //lets assume that there are differences of 
+  //interaction with iOS and by default we use DefaultUsersWidget.
+  //Then DefaultUsersWidget should not be abstract too.
   //
 
   //below is the other field/method declaration
@@ -540,7 +541,8 @@ This use case has some restrictions;
   
   //above is the other field declaration
   @OverrideWidget(html = UsersWidgetForHtml.class, 
-  androidUIAutomator = UsersWidgetForAndroid.class, iOSUIAutomation = UsersWidgetForIOS .class)
+  androidUIAutomator = UsersWidgetForAndroid.class, 
+  iOSUIAutomation = UsersWidgetForIOS .class)
   DefaultAbstractUsersWidget widget;
 
   //below is the other field/method declaration
@@ -549,7 +551,23 @@ This use case has some restrictions;
   ((UsersWidgetForAndroid) widget).doSpecialWorkForAndroing()
 ```
 
-I think that this problem will be resolved next time.
+The workaround: 
+
+```java
+  import io.appium.java_client.pagefactory.OverrideWidget;
+  ...
+  
+  //above is the other field declaration
+  @OverrideWidget(html = UsersWidgetForHtml.class, 
+  androidUIAutomator = UsersWidgetForAndroid.class, 
+  iOSUIAutomation = UsersWidgetForIOS .class)
+  DefaultAbstractUsersWidget widget;
+
+  //below is the other field/method declaration
+
+  //user's code
+  ((UsersWidgetForAndroid) widget.getSelfReference()).doSpecialWorkForAndroing()
+```
 
 ### Good! What about widget lists?
 
