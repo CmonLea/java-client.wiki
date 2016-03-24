@@ -437,22 +437,25 @@ If there is no special details of interaction with an application browser versio
 @iOSFindBy(relevant locator for Android UI automator)
 public class UsersWidget extends Widget {
 
- @FindBy(relevant locator for browser/webview html or by default) 
- @AndroidFindBy(relevant locator for Android UI automator)
- @iOSFindBy(relevant locator for iOS UI automation)
+  @FindBy(relevant locator for browser/webview html or by default) 
+  @AndroidFindBy(relevant locator for Android UI automator)
+  @iOSFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement1;
 
- @FindBy(relevant locator for browser/webview html or by default) 
- @AndroidFindBy(relevant locator for Android UI automator)
- @iOSFindBy(relevant locator for iOS UI automation)
+  @FindBy(relevant locator for browser/webview html or by default) 
+  @AndroidFindBy(relevant locator for Android UI automator)
+  @iOSFindBy(relevant locator for iOS UI automation)
   RemoteWebElement subElement2;
 
- @FindBy(relevant locator for browser/webview html or by default) //overrides a html/default
-  //locator declared in the using class
- @AndroidFindBy(relevant locator for Android UI automator) //overrides an Android UI automator
-  //locator declared in the using class
- @iOSFindBy(relevant locator for iOS UI automation) //overrides an iOS UI automation
-  //locator declared in the using class
+  //overrides a html/default
+  //locator declared in the used class
+  @FindBy(relevant locator for browser/webview html or by default) 
+  //overrides an Android UI automator
+  //locator declared in the used class
+  @AndroidFindBy(relevant locator for Android UI automator) 
+  //overrides an iOS UI automation
+  //locator declared in the using class 
+  @iOSFindBy(relevant locator for iOS UI automation)   
   UsersWidget subWidget;
 
   //and so on..   
