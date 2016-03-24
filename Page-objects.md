@@ -96,7 +96,8 @@ Examples of ways to populate object fields are below:
 
 - 
 ```java
-PageFactory.initElements(new AppiumFieldDecorator(searchContext /*WebDriver or WebElement
+PageFactory.initElements(new AppiumFieldDecorator(searchContext 
+              /*searchContext is a WebDriver or WebElement
               instance */), 
               pageObject //an instance of PageObject.class
 );
@@ -104,7 +105,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext /*WebDriver or W
 
 -
 ```java
-PageFactory.initElements(new AppiumFieldDecorator(searchContext, /*WebDriver or WebElement
+PageFactory.initElements(new AppiumFieldDecorator(searchContext, 
+              /*searchContext is a WebDriver or WebElement
               instance */
 	    15, //default implicit waiting timeout for all strategies
 		TimeUnit.SECONDS), 
@@ -114,7 +116,8 @@ PageFactory.initElements(new AppiumFieldDecorator(searchContext, /*WebDriver or 
 
 - 
 ```java
-PageFactory.initElements(new AppiumFieldDecorator(searchContext, /*WebDriver or WebElement
+PageFactory.initElements(new AppiumFieldDecorator(searchContext, 
+              /*searchContext is a WebDriver or WebElement
               instance */
 	    new TimeOutDuration(15, //default implicit waiting timeout for all strategies
 		TimeUnit.SECONDS)), 
