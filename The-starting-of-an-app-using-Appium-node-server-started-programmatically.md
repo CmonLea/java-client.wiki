@@ -150,7 +150,7 @@ new AppiumServiceBuilder().withAppiumJS(new File(appiumJS));
 
 - It is possible to define server capabilities (node server v >= 1.5.0)
 
-``java
+```java
 DesiredCapabilities serverCapabilities = new DesiredCapabilities();
 ...//the capability filling
 
