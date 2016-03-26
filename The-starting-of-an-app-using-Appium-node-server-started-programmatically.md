@@ -1,1 +1,167 @@
-...under construction 
+# Requirements
+- Installed Node.js 0.10 or greater. 
+
+- At least an appium server instance installed via __npm__. 
+
+Warning (!!!) Node.js versions which lower than 0.12 are deprecated for Appium server >=1.4.10
+
+# Which capabilities these features provide
+
+Proposed features provide abilities and options of the starting of a local Appium node server. End users still able to open apps as usual 
+
+```java
+    DesiredCapabilities capabilities = new DesiredCapabilities();
+    capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, "");
+    capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
+    capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
+    capabilities.setCapability(MobileCapabilityType.NEW_COMMAND_TIMEOUT, 120);
+    driver = new AndroidDriver<>(new URL("remoteOrLocalAddress"), capabilities);        
+```
+
+when the server has been working locally\remotely. Now they are free to launch a local Appium node server and open their app for the further testing the following way:
+
+```java
+    DesiredCapabilities capabilities = new DesiredCapabilities();
+    capabilities.setCapability(MobileCapabilityType.BROWSER_NAME, "");
+    capabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
+    capabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
+    capabilities.setCapability(MobileCapabilityType.NEW_COMMAND_TIMEOUT, 120);
+    driver = new AndroidDriver<>(capabilities);        
+``` 
+
+# How to prepare the local service before the starting
+
+
+## If there is no specific parameters then 
+
+```java
+    import io.appium.java_client.service.local.AppiumDriverLocalService;
+    ...
+
+    AppiumDriverLocalService service = AppiumDriverLocalService.buildDefaultService();
+    service.start();
+    ...
+    service.stop();
+``` 
+
+## If there should be non default parameters specified then 
+
+```java
+   import io.appium.java_client.service.local.AppiumDriverLocalService;
+   import io.appium.java_client.service.local.AppiumServiceBuilder;
+   import io.appium.java_client.service.local.flags.GeneralServerFlag;
+    ...
+
+    AppiumDriverLocalService service = AppiumDriverLocalService.buildService(new AppiumServiceBuilder().withArgument(GeneralServerFlag.TEMP_DIRECTORY,
+                    "C:/Windows/Temp"));
+``` 
+
+or 
+
+```java
+   import io.appium.java_client.service.local.AppiumDriverLocalService;
+   import io.appium.java_client.service.local.AppiumServiceBuilder;
+   import io.appium.java_client.service.local.flags.GeneralServerFlag;
+    ...
+
+    AppiumDriverLocalService service = new AppiumServiceBuilder().withArgument(GeneralServerFlag.TEMP_DIRECTORY,
+                    "C:/Windows/Temp").build();
+``` 
+
+Lists of available server side flags are here:
+
+- io.appium.java_client.service.local.flags.GeneralServerFlag;
+- io.appium.java_client.service.local.flags.AndroidServerFlag;
+- io.appium.java_client.service.local.flags.IOSServerFlag
+
+ 
+## Which parameters also can be defined
+
+- If there is need to define some specific port or any free port
+
+```java
+  new AppiumServiceBuilder().
+                    usingPort(4000);
+``` 
+
+or 
+
+```java
+  new AppiumServiceBuilder().
+                    usingAnyFreePort();
+``` 
+
+- if there is need to use another IP address
+
+```java
+  new AppiumServiceBuilder().withIPAddress("127.0.0.1");
+``` 
+
+- if there is need to define output log file
+
+```java
+  import java.io.File;
+ 
+  ...
+
+  new AppiumServiceBuilder().withLogFile(logFile);
+``` 
+
+- if there is need to define another Node.js executable file
+
+```java
+  import java.io.File;
+ 
+  ...
+
+  new AppiumServiceBuilder().usingDriverExecutable(nodeJSExecutable);
+``` 
+
+- if there is need to define another appium.js file
+
+```java
+  import java.io.File;
+ 
+  ...
+
+  new AppiumServiceBuilder().withAppiumJS(appiumJS);
+``` 
+
+Some more detailes about this use case.  The node server instance which has been installed via __npm__ is supposed to be used by default. This instance can be overridden if an end user defines the __"appium.node.path"__ system property any available way.
+
+Externally defined file path or file path defined at system properties should contain a full path to the __appium.js__ file (!). These server instances should have the proper structure.
+
+
+# How to create an AppiumDriver instance
+
+The common constructor is still available 
+
+```java
+  public AppiumDriver(URL remoteAddress, Capabilities desiredCapabilities)
+``` 
+
+There are new constructors:
+
+```java
+  public AppiumDriver(AppiumDriverLocalService service, Capabilities desiredCapabilities) 
+
+  public AppiumDriver(AppiumServiceBuilder builder, Capabilities desiredCapabilities)
+
+  public AppiumDriver(Capabilities desiredCapabilities) 
+``` 
+
+An instance of __AppiumDriverLocalService__ which has passed through constructors will be stopped when
+
+```java
+  driver.quit();
+``` 
+
+If there is need to keep the service alive during a long time then something like that is available
+
+```java
+  service.start();
+  
+  ....
+
+  new IOSDriver<MobileElement>(service.getUrl(), capabilities)
+``` 
