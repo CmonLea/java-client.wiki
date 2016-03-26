@@ -1,9 +1,7 @@
 # Requirements
-- Installed Node.js 0.10 or greater. 
+- Installed Node.js 0.12 or greater. 
 
 - At least an appium server instance installed via __npm__. 
-
-Warning (!!!) Node.js versions which lower than 0.12 are deprecated for Appium server >=1.4.10
 
 # Which capabilities these features provide
 
