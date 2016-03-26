@@ -154,7 +154,8 @@ new AppiumServiceBuilder().withAppiumJS(new File(appiumJS));
 DesiredCapabilities serverCapabilities = new DesiredCapabilities();
 ...//the capability filling
 
-AppiumServiceBuilder builder = new AppiumServiceBuilder().withCapabilities(serverCapabilities);
+AppiumServiceBuilder builder = new AppiumServiceBuilder().
+withCapabilities(serverCapabilities);
 AppiumDriverLocalService service = builder.build();
 service.start();
 ...
@@ -173,7 +174,8 @@ serverCapabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath()
 serverCapabilities.setCapability(AndroidMobileCapabilityType.CHROMEDRIVER_EXECUTABLE, 
 chrome.getAbsolutePath()); //this capability set can be used for all cases
 
-AppiumServiceBuilder builder = new AppiumServiceBuilder().withCapabilities(serverCapabilities);
+AppiumServiceBuilder builder = new AppiumServiceBuilder().
+withCapabilities(serverCapabilities);
 AppiumDriverLocalService service = builder.build();
 
 DesiredCapabilities clientCapabilities = new DesiredCapabilities();
@@ -186,20 +188,23 @@ clientCapabilities.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY,
 then
 
 ```java
-AndroidDriver<MobileElement> driver = new AndroidDriver<>(service, clientCapabilities);
+AndroidDriver<MobileElement> driver = 
+new AndroidDriver<>(service, clientCapabilities);
 ```
 
 or 
 
 ```java
-AndroidDriver<MobileElement> driver = new AndroidDriver<>(builder, clientCapabilities);
+AndroidDriver<MobileElement> driver = 
+new AndroidDriver<>(builder, clientCapabilities);
 ```
 
 or 
 
 ```java
 service.start();
-AndroidDriver<MobileElement> driver = new AndroidDriver<>(service.getUrl(), clientCapabilities);
+AndroidDriver<MobileElement> driver = 
+new AndroidDriver<>(service.getUrl(), clientCapabilities);
 ```
 
 # How to create an AppiumDriver instance
