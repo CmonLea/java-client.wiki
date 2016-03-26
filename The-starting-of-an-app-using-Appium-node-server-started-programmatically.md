@@ -137,7 +137,7 @@ import java.io.File;
 new AppiumServiceBuilder().usingDriverExecutable(nodeJSExecutable);
 ``` 
 
-- If it is necessary to define another appium.js file
+- If it is necessary to define another appium.js/main.js file
 
 ```java
 import java.io.File;
@@ -145,7 +145,7 @@ import java.io.File;
 ...
 //appiumJS is the full or relative path to 
 //the appium.js (v<=1.4.16) or maim.js (v>=1.5.0)
-new AppiumServiceBuilder().withAppiumJS(appiumJS);
+new AppiumServiceBuilder().withAppiumJS(new File(appiumJS));
 ``` 
 
 # How to create an AppiumDriver instance
