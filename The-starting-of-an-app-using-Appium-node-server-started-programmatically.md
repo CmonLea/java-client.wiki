@@ -78,7 +78,7 @@ Lists of available server side flags are here:
  
 ## Which parameters also can be defined
 
-- If there is need to define some specific port or any free port
+- If it is necessary to define some specific port or any free port
 
 ```java
 new AppiumServiceBuilder().usingPort(4000);
@@ -90,13 +90,13 @@ or
 new AppiumServiceBuilder().usingAnyFreePort();
 ``` 
 
-- if there is need to use another IP address
+- If it is necessary to use another IP address
 
 ```java
 new AppiumServiceBuilder().withIPAddress("127.0.0.1");
 ``` 
 
-- if there is need to define output log file
+- If it is necessary to define output log file
 
 ```java
 import java.io.File; 
@@ -105,7 +105,7 @@ import java.io.File;
 new AppiumServiceBuilder().withLogFile(logFile);
 ``` 
 
-- if there is need to define another Node.js executable file
+- If it is necessary to define another Node.js executable file
 
 ```java
 import java.io.File;
@@ -115,7 +115,7 @@ import java.io.File;
 new AppiumServiceBuilder().usingDriverExecutable(nodeJSExecutable);
 ``` 
 
-- if there is need to define another appium.js file
+- If it is necessary to define another appium.js file
 
 ```java
 import java.io.File;
@@ -169,7 +169,7 @@ An instance of __AppiumDriverLocalService__ which has passed through constructor
   driver.quit();
 ``` 
 
-If there is need to keep the service alive during a long time then something like that is available
+If it is necessary to keep the service alive during a long time then something like that is available
 
 ```java
   service.start();
