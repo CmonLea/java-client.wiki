@@ -304,7 +304,7 @@ public class RottenTomatoesScreen {
 }
 ```
 
-### Ok. What if movie list is not a whole screen? E.g. we want to descride it as a widget with nested movies.  
+### Ok. What if movie list is not a whole screen? E.g. we want to describe it as a widget with nested movies.  
 
 Then: 
 
@@ -434,7 +434,7 @@ If there is no special details of interaction with an application browser versio
 ```java
 @FindBy(relevant locator for browser/webview html or by default) 
 @AndroidFindBy(relevant locator for Android UI automator)
-@iOSFindBy(relevant locator for Android UI automator)
+@iOSFindBy(relevant locator for iOS UI automation)
 public class UsersWidget extends Widget {
 
   @FindBy(relevant locator for browser/webview html or by default) 
