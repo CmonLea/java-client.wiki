@@ -148,6 +148,60 @@ import java.io.File;
 new AppiumServiceBuilder().withAppiumJS(new File(appiumJS));
 ``` 
 
+- It is possible to define server capabilities (node server v >= 1.5.0)
+
+``java
+DesiredCapabilities serverCapabilities = new DesiredCapabilities();
+...//the capability filling
+
+AppiumServiceBuilder builder = new AppiumServiceBuilder().withCapabilities(serverCapabilities);
+AppiumDriverLocalService service = builder.build();
+service.start();
+...
+service.stop();
+```
+
+Capabilities which are used by a builder can be completed/orerriden any similar way:
+
+```java
+DesiredCapabilities serverCapabilities = new DesiredCapabilities();
+serverCapabilities.setCapability(MobileCapabilityType.PLATFORM_NAME, "Android");
+serverCapabilities.setCapability(MobileCapabilityType.DEVICE_NAME, "Android Emulator");
+serverCapabilities.setCapability(MobileCapabilityType.FULL_RESET, true);
+serverCapabilities.setCapability(MobileCapabilityType.NEW_COMMAND_TIMEOUT, 60);
+serverCapabilities.setCapability(MobileCapabilityType.APP, app.getAbsolutePath());
+serverCapabilities.setCapability(AndroidMobileCapabilityType.CHROMEDRIVER_EXECUTABLE, 
+chrome.getAbsolutePath()); //this capability set can be used for all cases
+
+AppiumServiceBuilder builder = new AppiumServiceBuilder().withCapabilities(serverCapabilities);
+AppiumDriverLocalService service = builder.build();
+
+DesiredCapabilities clientCapabilities = new DesiredCapabilities();
+clientCapabilities.setCapability(AndroidMobileCapabilityType.APP_PACKAGE, 
+"io.appium.android.apis");
+clientCapabilities.setCapability(AndroidMobileCapabilityType.APP_ACTIVITY, 
+".view.WebView1");
+```
+
+then
+
+```java
+AndroidDriver<MobileElement> driver = new AndroidDriver<>(service, clientCapabilities);
+```
+
+or 
+
+```java
+AndroidDriver<MobileElement> driver = new AndroidDriver<>(builder, clientCapabilities);
+```
+
+or 
+
+```java
+service.start();
+AndroidDriver<MobileElement> driver = new AndroidDriver<>(service.getUrl(), clientCapabilities);
+```
+
 # How to create an AppiumDriver instance
 
 The list of constructors is below. All constructors are declared by [AppiumDriver](http://appium.github.io/java-client/io/appium/java_client/AppiumDriver.html) subclasses. Many of them use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
