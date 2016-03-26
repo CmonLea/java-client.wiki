@@ -45,25 +45,28 @@ when the server is launched locally\remotely. Also user is free to launch a loca
 ## If there should be non default parameters specified then 
 
 ```java
-   import io.appium.java_client.service.local.AppiumDriverLocalService;
-   import io.appium.java_client.service.local.AppiumServiceBuilder;
-   import io.appium.java_client.service.local.flags.GeneralServerFlag;
-    ...
+import io.appium.java_client.service.local.AppiumDriverLocalService;
+import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.service.local.flags.GeneralServerFlag;
+...
 
-    AppiumDriverLocalService service = AppiumDriverLocalService.buildService(new AppiumServiceBuilder().withArgument(GeneralServerFlag.TEMP_DIRECTORY,
-                    "C:/Windows/Temp"));
+AppiumDriverLocalService service = AppiumDriverLocalService.
+buildService(new AppiumServiceBuilder().
+withArgument(GeneralServerFlag.TEMP_DIRECTORY,
+                    "The_path_to_the_temporary_directory"));
 ``` 
 
 or 
 
 ```java
-   import io.appium.java_client.service.local.AppiumDriverLocalService;
-   import io.appium.java_client.service.local.AppiumServiceBuilder;
-   import io.appium.java_client.service.local.flags.GeneralServerFlag;
-    ...
+import io.appium.java_client.service.local.AppiumDriverLocalService;
+import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.service.local.flags.GeneralServerFlag;
+...
 
-    AppiumDriverLocalService service = new AppiumServiceBuilder().withArgument(GeneralServerFlag.TEMP_DIRECTORY,
-                    "C:/Windows/Temp").build();
+AppiumDriverLocalService service = new AppiumServiceBuilder().
+withArgument(GeneralServerFlag.TEMP_DIRECTORY,
+                    "The_path_to_the_temporary_directory").build();
 ``` 
 
 Lists of available server side flags are here:
@@ -78,51 +81,48 @@ Lists of available server side flags are here:
 - If there is need to define some specific port or any free port
 
 ```java
-  new AppiumServiceBuilder().
-                    usingPort(4000);
+new AppiumServiceBuilder().usingPort(4000);
 ``` 
 
 or 
 
 ```java
-  new AppiumServiceBuilder().
-                    usingAnyFreePort();
+new AppiumServiceBuilder().usingAnyFreePort();
 ``` 
 
 - if there is need to use another IP address
 
 ```java
-  new AppiumServiceBuilder().withIPAddress("127.0.0.1");
+new AppiumServiceBuilder().withIPAddress("127.0.0.1");
 ``` 
 
 - if there is need to define output log file
 
 ```java
-  import java.io.File;
- 
+import java.io.File; 
   ...
 
-  new AppiumServiceBuilder().withLogFile(logFile);
+new AppiumServiceBuilder().withLogFile(logFile);
 ``` 
 
 - if there is need to define another Node.js executable file
 
 ```java
-  import java.io.File;
+import java.io.File;
  
-  ...
+...
 
-  new AppiumServiceBuilder().usingDriverExecutable(nodeJSExecutable);
+new AppiumServiceBuilder().usingDriverExecutable(nodeJSExecutable);
 ``` 
 
 - if there is need to define another appium.js file
 
 ```java
-  import java.io.File;
+import java.io.File;
  
-  ...
+...
 
-  new AppiumServiceBuilder().withAppiumJS(appiumJS);
+new AppiumServiceBuilder().withAppiumJS(appiumJS);
 ``` 
 
 Some more detailes about this use case.  The node server instance which has been installed via __npm__ is supposed to be used by default. This instance can be overridden if an end user defines the __"appium.node.path"__ system property any available way.
