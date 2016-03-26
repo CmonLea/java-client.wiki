@@ -3,9 +3,9 @@
 
 - At least an appium server instance installed via __npm__. 
 
-# Which capabilities these features provide
+# Which capabilities this feature provides
 
-Proposed features provide abilities and options of the starting of a local Appium node server. End users still able to open apps as usual 
+This feature providese abilities and options of the starting of a local Appium node server. End users still able to open apps as usual 
 
 ```java
     DesiredCapabilities capabilities = new DesiredCapabilities();
@@ -16,7 +16,7 @@ Proposed features provide abilities and options of the starting of a local Appiu
     driver = new AndroidDriver<>(new URL("remoteOrLocalAddress"), capabilities);        
 ```
 
-when the server has been working locally\remotely. Now they are free to launch a local Appium node server and open their app for the further testing the following way:
+when the server is launched locally\remotely. Also user is free to launch a local Appium node server and open their app for the further testing the following way:
 
 ```java
     DesiredCapabilities capabilities = new DesiredCapabilities();
