@@ -42,18 +42,24 @@ when the server is launched locally\remotely. Also user is free to launch a loca
     service.stop();
 ``` 
 
-There are problems related to local environment which could break this:
+### FYI
+
+There are possible problems related to local environment which could break this:
 ```java
 AppiumDriverLocalService service = AppiumDriverLocalService.buildDefaultService();
 ```
-Also there are situations when should be used an another Node.JS instance, e.g. the instance which is installed in the directory that differs from one defined at the PATH environmental variable.
 
-At this case user is able to set up a value (it should be a full path to desired Node.JS executable) of the __NODE_BINARY_PATH__ environmental variable. Also it is possible to define it programmatically: 
+It is more usual for UNIX/LINUX-like OS's. Also there are situations when should be used an another Node.JS instance, e.g. the instance which is installed in the directory that differs from one defined at the PATH environmental variable. The same may be true for Appium node server (it is related to _appium.js_ file (v <= 1.4.16) and _main.js_ (v >= 1.5.0)).
+
+At this case user is able to set up values of the __NODE_BINARY_PATH__ (The environmental variable used to define the path to executable NodeJS file (node.exe for WIN and node for Linux/MacOS X)) and the _APPIUM_BINARY_PATH_ (The environmental variable used to define the path to executable appium.js (1.4.x and lower) or main.js (1.5.x and higher)) environmental variables/system properties. Also it is possible to define these values programmatically: 
 
 ```java
 //appium.node.js.exec.path
 System.setProperty(AppiumServiceBuilder.NODE_PATH , 
 "the path to the desired node.js executable");
+
+System.setProperty(AppiumServiceBuilder.APPIUM_BINARY_PATH , 
+"the path to the desired appium.js or main.js");
 
 AppiumDriverLocalService service = AppiumDriverLocalService.buildDefaultService();
 ```
