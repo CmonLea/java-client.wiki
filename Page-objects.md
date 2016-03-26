@@ -118,7 +118,7 @@ List<RemoteWebElement> someElements;
 
 # Appium Java client is integrated with Selenium PageFactory by AppiumFieldDecorator. 
 
-Examples of ways to populate object fields are below: 
+Object fields are populated as below: 
 
 - 
 ```java
