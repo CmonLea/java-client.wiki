@@ -132,20 +132,35 @@ Externally defined file path or file path defined at system properties should co
 
 # How to create an AppiumDriver instance
 
-The common constructor is still available 
+The list of constructors is below. All constructors are declared by [AppiumDriver](http://appium.github.io/java-client/io/appium/java_client/AppiumDriver.html) subclasses. Many of them use [AppiumDriverLocalService](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumDriverLocalService.html) or [AppiumServiceBuilder](http://appium.github.io/java-client/io/appium/java_client/service/local/AppiumServiceBuilder.html) as parameters.
+
 
 ```java
-  public AppiumDriver(URL remoteAddress, Capabilities desiredCapabilities)
-``` 
+public AppiumDriver(URL remoteAddress,
+            org.openqa.selenium.Capabilities desiredCapabilities)
 
-There are new constructors:
+public AppiumDriver(URL remoteAddress,
+            org.openqa.selenium.remote.http.HttpClient.Factory httpClientFactory,
+            org.openqa.selenium.Capabilities desiredCapabilities)
 
-```java
-  public AppiumDriver(AppiumDriverLocalService service, Capabilities desiredCapabilities) 
+public AppiumDriver(AppiumDriverLocalService service,
+            org.openqa.selenium.Capabilities desiredCapabilities)
 
-  public AppiumDriver(AppiumServiceBuilder builder, Capabilities desiredCapabilities)
+public AppiumDriver(AppiumDriverLocalService service,
+            org.openqa.selenium.remote.http.HttpClient.Factory httpClientFactory,
+            org.openqa.selenium.Capabilities desiredCapabilities)
 
-  public AppiumDriver(Capabilities desiredCapabilities) 
+public AppiumDriver(AppiumServiceBuilder builder,
+            org.openqa.selenium.Capabilities desiredCapabilities)
+
+public AppiumDriver(AppiumServiceBuilder builder,
+            org.openqa.selenium.remote.http.HttpClient.Factory httpClientFactory,
+            org.openqa.selenium.Capabilities desiredCapabilities)
+
+public AppiumDriver(org.openqa.selenium.remote.http.HttpClient.Factory httpClientFactory,
+            org.openqa.selenium.Capabilities desiredCapabilities)
+
+public AppiumDriver(org.openqa.selenium.Capabilities desiredCapabilities)
 ``` 
 
 An instance of __AppiumDriverLocalService__ which has passed through constructors will be stopped when
