@@ -2,7 +2,7 @@
 
 Appium java-client strictly follows [Google Java Style](http://google-styleguide.googlecode.com/svn/trunk/javaguide.html) as a coding standards. Contributors are requested to follow this by configuring in their IDE's Editor Code style,
 
-* Download [Google Style Guide](https://github.com/google/styleguide.git)
+* Clone [Google Style Guide](https://github.com/google/styleguide.git)
 
 **Intellij IDEA** user's can configure this way,
 `Files -> Other Settings -> Default Settings ->Editor -> Code Style -> Manage -> Manage -> Import -> eclipse-java-google-style.xml (Downloaded from Google Style Guide)-> Apply`
