@@ -7,8 +7,6 @@ all the functionalities of the regular Selenium with Appium specific features.
 
   - [Installing the project](https://github.com/appium/java-client/blob/master/docs/Installing-the-project.md)
 
-  - [Installing XCUITest Driver](https://github.com/appium/java-client/blob/master/docs/Installing-xcuitest-driver.md)
-
   - [The starting of an Android app](https://github.com/appium/java-client/blob/master/docs/The-starting-of-an-Android-app.md)
 
   - [The starting of an iOS-app](https://github.com/appium/java-client/blob/master/docs/The-starting-of-an-iOS-app.md)
