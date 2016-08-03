@@ -17,6 +17,8 @@ all the functionalities of the regular Selenium with Appium specific features.
 
   - [Page objects](https://github.com/appium/java-client/blob/master/docs/Page-objects.md)
 
+  - [The event firing](https://github.com/appium/java-client/blob/master/docs/The-event_firing.md)
+
  
 # Get involved
 
